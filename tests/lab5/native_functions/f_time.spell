@@ -1,0 +1,2 @@
+invoke timeRune(1) // expect: Waited for 1.0 seconds
+invoke timeRune(5) //expect: Waited for 5.0 seconds
