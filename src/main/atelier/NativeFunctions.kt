@@ -27,12 +27,29 @@ class ProjectileRune(): Callable{
         return 1
     }
 
-    override fun call(evaluator: Evaluator, args: List<Any?>){
-        if (args.isEmpty()) return
+    override fun call(evaluator: Evaluator, args: List<Any?>): Projectile? {
+        if (args.isEmpty()) return null
         if (args[0] is String) {
             val element = args[0] as String
             val projectile = Projectile(element)
             projectile.cast()
+            return projectile
+        }else{
+            return null
         }
+    }
+}
+
+class MoveRune(): Callable{
+    override fun arity(): Int {
+        return 4
+    }
+    override fun call(evaluator: Evaluator, args: List<Any?>) {
+        if (args.isEmpty()) return
+        val projectile = args[0] as Projectile
+        val xInc = args[1] as Double
+        val yInc = args[2] as Double
+        val zInc = args[3] as Double
+        projectile.move(xInc, yInc, zInc)
     }
 }
