@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets
 class Projectile(val element: String, var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions(1.0, 1.0, 1.0 )) {
 
     override fun toString(): String {
-        return "<Type: Projectile, Element: $element, Coords: $coords>"
+        return "<Type: Projectile, Element: $element, Coords: $coords, Dimensions: $dimensions>"
     }
     fun cast(){
         val castMessage = "created Projectile of element $element at $coords"
