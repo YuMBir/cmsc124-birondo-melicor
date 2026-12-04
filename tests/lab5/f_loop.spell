@@ -1,0 +1,8 @@
+sigil i = 0
+circle show() {
+    etch(i)
+}
+whilst ( i<3){
+    i = i +1
+}
+invoke show() // expect: 3.0
