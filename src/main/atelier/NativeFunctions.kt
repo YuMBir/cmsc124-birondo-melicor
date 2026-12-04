@@ -2,7 +2,7 @@ package atelier
 
 import java.nio.charset.StandardCharsets
 
-class TimeRune(): Callable{
+class TimeRune: Callable{
 
     override fun arity(): Int {
         return 1
@@ -22,7 +22,7 @@ class TimeRune(): Callable{
 
 }
 
-class ProjectileRune(): Callable{
+class ProjectileRune: Callable{
     override fun arity(): Int {
         return 1
     }
@@ -40,7 +40,7 @@ class ProjectileRune(): Callable{
     }
 }
 
-class MoveRune(): Callable{
+class MoveRune: Callable{
     override fun arity(): Int {
         return 4
     }
@@ -54,12 +54,12 @@ class MoveRune(): Callable{
     }
 }
 
-class SizeRune(): Callable{
+class SizeRune: Callable{
     override fun arity(): Int {
         return 2
     }
-    override fun call(evaluator: Evaluator, args: List<Any?>): Any? {
-        if (args.isEmpty()) return null
+    override fun call(evaluator: Evaluator, args: List<Any?>){
+        if (args.isEmpty()) return
         val projectile = args[0] as Projectile
         val degrees = args[1] as Double
         projectile.scale(degrees)
