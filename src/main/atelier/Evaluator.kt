@@ -1,6 +1,7 @@
 package atelier
 
 import java.nio.charset.StandardCharsets
+import javax.naming.Name
 
 /*thrown when a valid program hits a bad value at runtime, an example would be negating a string
 it also carries the token so Main.kt can report the line number.
@@ -12,6 +13,11 @@ class Evaluator {
     // 0 means we are in top-level code, where `manifest` is illegal.
     var callDepth = 0
     private var environment = Environment()
+    init {
+        //define global environment
+        //define native functions
+        environment.define(nameToken("timeRune"), TimeRune())
+    }
     fun getExitStatus(): Int {
         return exitStatus
     }
@@ -233,7 +239,7 @@ class Evaluator {
                 //until UserFunction.call catches it
                 throw ReturnSignal(result)
             }
-            else -> throw RuntimeError(null, "Cannot execute this statement yet.") 
+            else -> throw RuntimeError(null, "Cannot execute this statement yet.")
         }
     }
 }
