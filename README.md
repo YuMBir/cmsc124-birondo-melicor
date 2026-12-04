@@ -158,7 +158,7 @@ IDENTIFIER ::= letter { letter | digit | "_" | "-" } ;
 <whileStmt> ::= WHILST LEFT_PAREN <topExpr> RIGHT_PAREN <block>
 <funDecl> ::= CIRCLE IDENTIFIER LEFT_PAREN <params> RIGHT_PAREN <block>
 <params> ::= IDENTIFIER { COMMA IDENTIFIER }
-<call> ::= <primary> LEFT_PAREN <arguments> RIGHT_PAREN
+<call> ::= INVOKE IDENTIFIER LEFT_PAREN <arguments> RIGHT_PAREN
 <exprStmt> ::= <topExpr> 
 <topExpr> ::= <logicOr>
 
