@@ -16,11 +16,18 @@ scry (false) {
     etch("never")
 }
 etch("after") // expect: after
-
 scry (x > 3) {
     scry (x > 4) {
         etch("above 4") // expect: above 4
     } else {
         etch("exactly 4")
+    }
+}
+sigil y = 4
+scry (y > 3) {
+    scry (y > 4) {
+        etch("above 4") 
+    } else {
+        etch("exactly 4") // expect: exactly 4
     }
 }

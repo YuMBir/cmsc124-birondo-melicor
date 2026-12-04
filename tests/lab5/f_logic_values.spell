@@ -1,0 +1,3 @@
+etch ( 1 and 2) // expect: true
+etch(null or "hi") // expect: true
+etch(0 or "") // expect: false

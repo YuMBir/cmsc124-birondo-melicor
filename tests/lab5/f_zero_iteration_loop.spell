@@ -1,0 +1,4 @@
+whilst (false) {
+    etch("never")
+}
+etch("after") // expect: after

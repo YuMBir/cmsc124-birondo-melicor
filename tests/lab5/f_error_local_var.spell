@@ -1,0 +1,5 @@
+circle f(){
+    sigil secret = 1
+}
+invoke f()
+etch(secret) // expect runtime error: Undefined variable 'secret'
