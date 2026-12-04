@@ -13,7 +13,7 @@ class Projectile(val element: String, var coords: Coords = Coords(), var dimensi
     }
     fun move(xInc: Double, yInc: Double, zInc: Double) {
         coords.modifyCoords(xInc, yInc, zInc)
-        val castMessage = "moved Projectile of element $element by $coords"
+        val castMessage = "moved Projectile of element $element by $xInc, $yInc, $zInc"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
     fun scale(degrees: Double) {
