@@ -53,3 +53,15 @@ class MoveRune(): Callable{
         projectile.move(xInc, yInc, zInc)
     }
 }
+
+class SizeRune(): Callable{
+    override fun arity(): Int {
+        return 2
+    }
+    override fun call(evaluator: Evaluator, args: List<Any?>): Any? {
+        if (args.isEmpty()) return null
+        val projectile = args[0] as Projectile
+        val degrees = args[1] as Double
+        projectile.scale(degrees)
+    }
+}

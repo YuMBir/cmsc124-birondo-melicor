@@ -2,7 +2,7 @@ package atelier
 
 import java.nio.charset.StandardCharsets
 
-class Projectile(val element: String, var coords: Coords = Coords()) {
+class Projectile(val element: String, var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions(1.0, 1.0, 1.0 )) {
 
     override fun toString(): String {
         return "<Type: Projectile, Element: $element, Coords: $coords>"
@@ -16,6 +16,11 @@ class Projectile(val element: String, var coords: Coords = Coords()) {
         val castMessage = "moved Projectile of element $element by $coords"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
+    fun scale(degrees: Double) {
+        dimensions.modifyByScale(degrees)
+        val castMessage = "scaled Projectile of element $element by $degrees degrees"
+        System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
+    }
 }
 
 class Coords(var x: Double = 0.0, var y: Double = 0.0, var z: Double = 0.0){
@@ -26,5 +31,16 @@ class Coords(var x: Double = 0.0, var y: Double = 0.0, var z: Double = 0.0){
         this.x += xInc
         this.y += yInc
         this.z += zInc
+    }
+}
+
+class Dimensions(var length: Double = 0.0, var width: Double = 0.0, var height: Double = 0.0){
+    override fun toString(): String {
+        return "<Dimensions length:$length, width:$width, height:$height>"
+    }
+    fun modifyByScale(degrees: Double) {
+        this.width *= degrees
+        this.height *= degrees
+        this.length *= degrees
     }
 }
