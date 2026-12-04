@@ -1,0 +1,8 @@
+circle nothing() {
+    sigil a = 1
+}
+circle bare() {
+    manifest
+}
+etch(invoke nothing()) // expect: null
+etch(invoke bare()) // expect: null

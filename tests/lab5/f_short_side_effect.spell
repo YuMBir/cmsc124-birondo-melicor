@@ -1,0 +1,6 @@
+circle noisy() {
+    etch("evaluated")
+    manifest true
+}
+false and invoke noisy()
+etch("done") // expect: done
