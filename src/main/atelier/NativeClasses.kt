@@ -8,7 +8,7 @@ class Projectile(val element: String, var coords: Coords = Coords()) {
         return "<Type: Projectile, Element: $element, Coords: $coords>"
     }
     fun cast(){
-        val castMessage = "created Projectile of element $element at $coords relative to caster"
+        val castMessage = "created Projectile of element $element at $coords"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
     fun move(xInc: Double, yInc: Double, zInc: Double) {
