@@ -14,7 +14,7 @@ class TimeRune(): Callable{
             val timeInSecs = args[0] as Double
             val time: Long = timeInSecs.toLong() * 1000
             Thread.sleep(time)
-            System.out.write("Waited for $timeInSecs seconds".toByteArray(StandardCharsets.UTF_8))
+            System.out.write("Waited for $timeInSecs seconds\n".toByteArray(StandardCharsets.UTF_8))
         }else{
             throw RuntimeException("Invalid arguments.")
         }
