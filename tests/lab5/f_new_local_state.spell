@@ -1,0 +1,7 @@
+circle once() {
+    sigil n = 0
+    n = n + 1
+    manifest n
+}
+etch(invoke once()) // expect: 1.0
+etch(invoke once()) // expect: 1.0
