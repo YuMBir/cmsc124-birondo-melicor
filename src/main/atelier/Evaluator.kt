@@ -19,6 +19,7 @@ class Evaluator {
         environment.define(nameToken("timeRune"), TimeRune())
         environment.define(nameToken("projectileRune"), ProjectileRune())
         environment.define(nameToken("moveRune"), MoveRune())
+        environment.define(nameToken("sizeRune"), SizeRune())
     }
     fun getExitStatus(): Int {
         return exitStatus
