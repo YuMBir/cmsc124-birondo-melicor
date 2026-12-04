@@ -1,0 +1,15 @@
+circle isEven(n){
+    scry (n == 0) {
+        manifest true
+    }
+    manifest invoke isOdd(n-1)
+}
+circle isOdd(n){
+    scry (n == 0){
+        manifest false
+    }
+    manifest invoke isEven(n - 1)
+}
+etch( invoke isEven(4)) // expect: true
+etch( invoke isOdd(7)) // expect: true
+etch( invoke isEven(3)) // expect: false

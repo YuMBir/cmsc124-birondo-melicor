@@ -1,0 +1,18 @@
+//higher order using captured bindings
+circle makeAdder(base) {          // returns a function  -> higher-order
+  circle add(x) {
+    manifest base + x
+  }
+  manifest add
+}
+
+circle callIt(func, x) {              // takes a function    -> higher-order
+  manifest invoke func(x)
+}
+
+sigil addTwo = invoke makeAdder(2)
+sigil addTen = invoke makeAdder(10)
+
+etch(invoke callIt(addTwo, 3))     // expect: 5.0
+etch(invoke callIt(addTen, 3))     // expect: 13.0
+etch(invoke callIt(addTwo, 3))     // expect: 5.0
