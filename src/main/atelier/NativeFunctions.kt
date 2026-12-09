@@ -11,6 +11,9 @@ class TimeRune: Callable{
     override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any?{
         val timeInSecs = args[0]
         if (timeInSecs is Double) {
+            if (timeInSecs < 0){
+                throw RuntimeError(callToken, "timeRune: argument cannot be a negative value")
+            }
             val time: Long = (timeInSecs * 1000).toLong()
             Thread.sleep(time)
             System.out.write("Waited for $timeInSecs seconds\n".toByteArray(StandardCharsets.UTF_8))
