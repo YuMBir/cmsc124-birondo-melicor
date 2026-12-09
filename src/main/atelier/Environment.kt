@@ -59,10 +59,10 @@ class Environment(private val enclosingEnv: Environment? = null) {
      * Goes to global env and checks if name is reserved
      */
     fun isReserved(name: String): Boolean{
-        var env: Environment? = this
-        while (env != null) {
+        var env: Environment = this
+        while (env.enclosingEnv != null) {
             env = env.enclosingEnv
         }
-        return reservedNames.contains(name)
+        return env.reservedNames.contains(name)
     }
 }
