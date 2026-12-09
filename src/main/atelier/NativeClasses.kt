@@ -21,8 +21,8 @@ class Projectile(val element: String, var shape: String = "Sphere", var coords: 
         val castMessage = "scaled Projectile of element $element by $degrees degrees"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
-    fun duplicate(number: Double): Projectile {
-        val castMessage = "duplicated Projectile of element $element, $number times"
+    fun duplicate(): Projectile {
+        val castMessage = "duplicated Projectile of element $element"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
         return Projectile(element, shape, coords.duplicate(), dimensions.duplicate())
     }

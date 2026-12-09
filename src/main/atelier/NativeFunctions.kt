@@ -80,17 +80,12 @@ class SizeRune: Callable{
 
 class DuplicateRune: Callable{
     override fun arity(): Int {
-        return 2
+        return 1
     }
     override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any? {
         val projectile = args[0] as? Projectile
         ?: throw RuntimeError(callToken,"duplicateRune: must be a projectile.")
-        val number = args[1] as? Double
-        ?: throw RuntimeError(callToken,"duplicateRune: must be a number.")
-        if (number < 1){
-            throw RuntimeError(callToken,"duplicateRune: number must be a positive non-zero.")
-        }
-        return projectile.duplicate(number)
+        return projectile.duplicate()
     }
 }
 
