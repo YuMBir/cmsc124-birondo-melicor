@@ -2,7 +2,7 @@ package atelier
 
 import java.nio.charset.StandardCharsets
 
-class Projectile(val element: String, var shape: String = "Sphere", var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions()) {
+class Projectile(val element: String, var shape: String = "SPHERE", var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions()) {
 
     override fun toString(): String {
         return "<Type: Projectile, Element: $element, Shape: $shape, Coords: $coords, Dimensions: $dimensions>"
