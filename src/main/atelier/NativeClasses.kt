@@ -21,6 +21,11 @@ class Projectile(val element: String, var coords: Coords = Coords(), var dimensi
         val castMessage = "scaled Projectile of element $element by $degrees degrees"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
+    fun duplicate(number: Double): Projectile {
+        val castMessage = "duplicated Projectile of element $element, $number times"
+        System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
+        return Projectile(element, coords.duplicate(), dimensions.duplicate())
+    }
 }
 
 class Coords(var x: Double = 0.0, var y: Double = 0.0, var z: Double = 0.0){
@@ -32,6 +37,9 @@ class Coords(var x: Double = 0.0, var y: Double = 0.0, var z: Double = 0.0){
         this.y += yInc
         this.z += zInc
     }
+    fun duplicate(): Coords {
+        return Coords(this.x, this.y, this.z)
+    }
 }
 
 class Dimensions(var length: Double = 0.0, var width: Double = 0.0, var height: Double = 0.0){
@@ -42,5 +50,8 @@ class Dimensions(var length: Double = 0.0, var width: Double = 0.0, var height: 
         this.width *= degrees
         this.height *= degrees
         this.length *= degrees
+    }
+    fun duplicate(): Dimensions {
+        return Dimensions(this.length, this.width, this.height)
     }
 }
