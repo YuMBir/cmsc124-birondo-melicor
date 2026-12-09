@@ -11,13 +11,15 @@ Greetings wizard! Found yourself in the modern world without any place to utiliz
 Worry not! Atelier provides a programming language for you and your archaic companions to use your skills in the modern world!  
 You see, programming is no different from casting a spell.
 
-It follows a functional programming approach.
+It follows a functional programming approach. Everything you write is made to do something, and give you a result that you can see.
+
+This language features the native rune functions, allowing wizards to continue practicing their spellcasting sequences without worrying about modern laws hindering their activities
+
 ## Host language and build
 
 - Host language: Kotlin 2.0.20
-- Version metadata: [file that pins it, e.g. rust-toolchain.toml, go.mod]
+- Version metadata: `build.gradle.kts`
 - Build: `./build.sh`
-- [Anything a fresh clone needs to know.]
 
 ## Running it
 
@@ -513,9 +515,8 @@ moved Projectile of element FIRE by 0.0, 10.0, 0.0
 
 ## Design rationale
 
-[Why the language is the way it is. Cover the choices that surprised you, the
-features you cut, and the decisions you reversed. Specific reasons, not
-approval of your own work.]
+This language uses both technical lexicons familiar to programmers as well as archaic vocabulary familiar to wizards.
+
 
 ## Known limitations
 
