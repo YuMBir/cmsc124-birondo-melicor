@@ -440,6 +440,10 @@ approval of your own work.]
 ## Changelog
 
 
-| Activity | What changed in the language                     |
-|----------|--------------------------------------------------|
-| Lab 4    | Expressions aren't all wrapped in `args` anymore |
+| Activity | What changed in the language                                                                                                                                                                                                                                                              |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Lab 1 | Token outputs; literal representation; valid identifiers; keywords; comments; basic keyword syntax                                                                                                                                                                                        |
+| Lab 2 | Parser; operator precedence; base grammar and syntax                                                                                                                                                                                                                                      |
+| Lab 3 | Evaluator for expressions; runtime error handling; type promotion and concatenation for the `+` operator                                                                                                                                                                                  |
+| Lab 4    | Expressions aren't all wrapped in `args` anymore; Seperated expressions and statements classes for the parser; added `sigil` declarations, assignment statements, `etch`, and block scoping                                                                                               |
+| Lab 5    | Added control flow (`scry` / `else`, `whilst`) and functions (`circle`, `invoke`, `manifest`); lexical closures; chained calls; native functions (`timeRune`, `projectileRune`, `duplicateRune`, `moveRune`, `sizeRune`, `reshapingRune`) with reserved names. Short-circuit `and` / `or` |
