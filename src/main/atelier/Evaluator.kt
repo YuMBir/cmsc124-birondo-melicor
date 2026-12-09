@@ -1,7 +1,6 @@
 package atelier
 
 import java.nio.charset.StandardCharsets
-import javax.naming.Name
 
 /*thrown when a valid program hits a bad value at runtime, an example would be negating a string
 it also carries the token so Main.kt can report the line number.
@@ -63,10 +62,12 @@ class Evaluator {
             throw RuntimeError(node.paren, "Expected ${callee.arity()} arguments but got ${args.size}.")
         }
         try {
-            return callee.call(this, args)
+            return callee.call(node.paren,this, args,)
         } catch (e: StackOverflowError) {
             //deep recursion would crash the host with a stack trace. 
             //Turn it into a normal runtime error (exit 70) instead.
+            throw RuntimeError(node.paren, "Stack overflow: recursion too deep.")
+        } catch (e: RuntimeError) {
             throw RuntimeError(node.paren, "Stack overflow: recursion too deep.")
         }
     }

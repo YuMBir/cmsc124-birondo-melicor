@@ -7,7 +7,7 @@ package atelier
  */
 interface Callable {
     fun arity(): Int                                            // how many parameters it expects
-    fun call(evaluator: Evaluator, args: List<Any?>): Any?      // run it and give back a result
+    fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any?      // run it and give back a result
 }
 
 /*
@@ -38,7 +38,7 @@ class UserFunction(
 
     override fun arity(): Int = declaration.params.size
 
-    override fun call(evaluator: Evaluator, args: List<Any?>): Any? {
+    override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any? {
         // A FRESH environment on EVERY call. If we made one per circle instead, recursion would
         // share a single set of parameters and break.
         // Its parent is `closure` (definition site), NOT the caller's environment.
