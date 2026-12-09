@@ -3,7 +3,7 @@
 ## Creators
 
 - Yuan Miguel C. Birondo (YuMBir)
-- Meka Synova Z. Melicor (Meka-Sy)
+- Meka Synova Z. Melicor (Meka-Sy & meka080505-star)
 
 ## Overview
 
