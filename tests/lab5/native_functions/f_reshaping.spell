@@ -1,0 +1,4 @@
+sigil a = invoke projectileRune("FIRE") // expect: created Projectile of element FIRE at <Coords x:0.0, y:0.0, z:0.0>
+etch(a) // expect: <Type: Projectile, Element: FIRE, Shape: SPHERE, Coords: <Coords x:0.0, y:0.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>
+invoke reshapingRune(a, "CUBE") // expect: reshaped Projectile of element FIRE, to CUBE
+etch(a) // expect: <Type: Projectile, Element: FIRE, Shape: CUBE, Coords: <Coords x:0.0, y:0.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>

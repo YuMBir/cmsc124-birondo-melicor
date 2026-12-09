@@ -1,4 +1,4 @@
-sigil projectile = invoke projectileRune("Fire") // expect: created Projectile of element Fire at <Coords x:0.0, y:0.0, z:0.0>
-invoke moveRune(projectile, 0, 10, 0) // expect: moved Projectile of element Fire by 0.0, 10.0, 0.0
-invoke moveRune(projectile, 20, 0, 0) // expect: moved Projectile of element Fire by 20.0, 0.0, 0.0
-etch(projectile) //expect: <Type: Projectile, Element: Fire, Coords: <Coords x:20.0, y:10.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>
+sigil projectile = invoke projectileRune("FIRE") // expect: created Projectile of element FIRE at <Coords x:0.0, y:0.0, z:0.0>
+invoke moveRune(projectile, 0, 10, 0) // expect: moved Projectile of element FIRE by 0.0, 10.0, 0.0
+invoke moveRune(projectile, 20, 0, 0) // expect: moved Projectile of element FIRE by 20.0, 0.0, 0.0
+etch(projectile) //expect: <Type: Projectile, Element: FIRE, Shape: SPHERE, Coords: <Coords x:20.0, y:10.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>

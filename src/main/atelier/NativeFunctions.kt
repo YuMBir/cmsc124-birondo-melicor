@@ -70,10 +70,35 @@ class SizeRune: Callable{
             ?: throw RuntimeError(callToken,"sizeRune: argument 1 must be a projectile.")
         val degrees = args[1] as? Double
             ?: throw RuntimeError(callToken,"sizeRune: argument 2 must be a number.")
-        if (degrees < 1){
+        if (degrees <= 1){
             throw RuntimeError(callToken,"sizeRune: degrees must be a positive non-zero number.")
         }
         projectile.scale(degrees)
+        return null
+    }
+}
+
+class DuplicateRune: Callable{
+    override fun arity(): Int {
+        return 1
+    }
+    override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any? {
+        val projectile = args[0] as? Projectile
+        ?: throw RuntimeError(callToken,"duplicateRune: must be a projectile.")
+        return projectile.duplicate()
+    }
+}
+
+class ReshapingRune: Callable{
+    override fun arity(): Int {
+        return 2
+    }
+    override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any? {
+        val projectile = args[0] as? Projectile
+        ?: throw RuntimeError(callToken,"reshapingRune: argument 1 must be a projectile.")
+        val shape = args[1] as? String
+        ?: throw RuntimeError(callToken,"reshapingRune: argument 2 must be a string.")
+        projectile.reshape(shape)
         return null
     }
 }

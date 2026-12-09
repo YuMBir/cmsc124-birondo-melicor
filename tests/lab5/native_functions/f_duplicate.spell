@@ -1,0 +1,5 @@
+sigil a = invoke projectileRune("FIRE") // expect: created Projectile of element FIRE at <Coords x:0.0, y:0.0, z:0.0>
+sigil b = invoke duplicateRune(a) // expect: duplicated Projectile of element FIRE
+invoke moveRune(a, 0, 10, 0) // expect: moved Projectile of element FIRE by 0.0, 10.0, 0.0
+etch(a) // expect: <Type: Projectile, Element: FIRE, Shape: SPHERE, Coords: <Coords x:0.0, y:10.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>
+etch(b) // expect: <Type: Projectile, Element: FIRE, Shape: SPHERE, Coords: <Coords x:0.0, y:0.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>

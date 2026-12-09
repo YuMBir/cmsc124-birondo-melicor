@@ -2,10 +2,10 @@ package atelier
 
 import java.nio.charset.StandardCharsets
 
-class Projectile(val element: String, var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions(1.0, 1.0, 1.0 )) {
+class Projectile(val element: String, var shape: String = "SPHERE", var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions()) {
 
     override fun toString(): String {
-        return "<Type: Projectile, Element: $element, Coords: $coords, Dimensions: $dimensions>"
+        return "<Type: Projectile, Element: $element, Shape: $shape, Coords: $coords, Dimensions: $dimensions>"
     }
     fun cast(){
         val castMessage = "created Projectile of element $element at $coords"
@@ -21,6 +21,16 @@ class Projectile(val element: String, var coords: Coords = Coords(), var dimensi
         val castMessage = "scaled Projectile of element $element by $degrees degrees"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
+    fun duplicate(): Projectile {
+        val castMessage = "duplicated Projectile of element $element"
+        System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
+        return Projectile(element, shape, coords.duplicate(), dimensions.duplicate())
+    }
+    fun reshape(newShape: String){
+        this.shape = newShape
+        val castMessage = "reshaped Projectile of element $element, to $shape"
+        System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
+    }
 }
 
 class Coords(var x: Double = 0.0, var y: Double = 0.0, var z: Double = 0.0){
@@ -32,9 +42,12 @@ class Coords(var x: Double = 0.0, var y: Double = 0.0, var z: Double = 0.0){
         this.y += yInc
         this.z += zInc
     }
+    fun duplicate(): Coords {
+        return Coords(this.x, this.y, this.z)
+    }
 }
 
-class Dimensions(var length: Double = 0.0, var width: Double = 0.0, var height: Double = 0.0){
+class Dimensions(var length: Double = 1.0, var width: Double = 1.0, var height: Double = 1.0){
     override fun toString(): String {
         return "<Dimensions length:$length, width:$width, height:$height>"
     }
@@ -42,5 +55,8 @@ class Dimensions(var length: Double = 0.0, var width: Double = 0.0, var height: 
         this.width *= degrees
         this.height *= degrees
         this.length *= degrees
+    }
+    fun duplicate(): Dimensions {
+        return Dimensions(this.length, this.width, this.height)
     }
 }
