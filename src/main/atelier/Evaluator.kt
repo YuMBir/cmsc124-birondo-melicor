@@ -12,6 +12,18 @@ class Evaluator {
     // 0 means we are in top-level code, where `manifest` is illegal.
     var callDepth = 0
     private var environment = Environment()
+    init {
+        //define global environment
+        //define native functions
+        environment.define(nameToken("timeRune"), TimeRune())
+        environment.reserve("timeRune")
+        environment.define(nameToken("projectileRune"), ProjectileRune())
+        environment.reserve("projectileRune")
+        environment.define(nameToken("moveRune"), MoveRune())
+        environment.reserve("moveRune")
+        environment.define(nameToken("sizeRune"), SizeRune())
+        environment.reserve("sizeRune")
+    }
     fun getExitStatus(): Int {
         return exitStatus
     }
@@ -54,7 +66,7 @@ class Evaluator {
             throw RuntimeError(node.paren, "Expected ${callee.arity()} arguments but got ${args.size}.")
         }
         try {
-            return callee.call(this, args)
+            return callee.call(node.paren,this, args,)
         } catch (e: StackOverflowError) {
             //deep recursion would crash the host with a stack trace. 
             //Turn it into a normal runtime error (exit 70) instead.
@@ -233,7 +245,7 @@ class Evaluator {
                 //until UserFunction.call catches it
                 throw ReturnSignal(result)
             }
-            else -> throw RuntimeError(null, "Cannot execute this statement yet.") 
+            else -> throw RuntimeError(null, "Cannot execute this statement yet.")
         }
     }
 }

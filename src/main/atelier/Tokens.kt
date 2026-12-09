@@ -59,3 +59,7 @@ enum class TokenType {
     MANIFEST, WHILST, ETCH, SCRY, CIRCLE, SIGIL, IMBUE, ELSE,
     INVOKE
 }
+
+fun nameToken(name: String): Token{
+    return Token(TokenType.IDENTIFIER, name, null, 0, 0)
+}
