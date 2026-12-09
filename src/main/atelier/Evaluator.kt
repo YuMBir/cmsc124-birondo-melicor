@@ -67,8 +67,6 @@ class Evaluator {
             //deep recursion would crash the host with a stack trace. 
             //Turn it into a normal runtime error (exit 70) instead.
             throw RuntimeError(node.paren, "Stack overflow: recursion too deep.")
-        } catch (e: RuntimeError) {
-            throw RuntimeError(node.paren, "Stack overflow: recursion too deep.")
         }
     }
     private fun evalUnary(node: UnaryOp): Any {
