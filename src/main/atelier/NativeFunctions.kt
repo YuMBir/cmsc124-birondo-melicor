@@ -103,7 +103,7 @@ class ReshapingRune: Callable{
         ?: throw RuntimeError(callToken,"reshapingRune: argument 1 must be a projectile.")
         val shape = args[1] as? String
         ?: throw RuntimeError(callToken,"reshapingRune: argument 2 must be a string.")
-
+        projectile.reshape(shape)
         return null
     }
 }
