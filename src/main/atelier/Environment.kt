@@ -26,6 +26,9 @@ class Environment(private val enclosingEnv: Environment? = null) {
      */
     fun assign(token: Token, value: Any?) {
         val name = token.getLexeme()
+        if (isReserved(name)){
+            throw RuntimeError(token, "$name is already reserved.")
+        }
         lookup(name, token).values[name] = value
     }
 
@@ -47,8 +50,9 @@ class Environment(private val enclosingEnv: Environment? = null) {
      */
     fun reserve(name: String){
         require(enclosingEnv == null){
-            reservedNames.add(name)
+            "reserving is only allowed in the global environment."
         }
+        reservedNames.add(name)
     }
 
     /**
