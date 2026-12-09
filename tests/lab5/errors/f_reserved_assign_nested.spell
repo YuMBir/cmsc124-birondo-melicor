@@ -1,0 +1,3 @@
+{
+  moveRune = "x" // expect runtime error: moveRune is already reserved.
+}
