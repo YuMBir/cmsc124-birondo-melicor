@@ -16,9 +16,13 @@ class Evaluator {
         //define global environment
         //define native functions
         environment.define(nameToken("timeRune"), TimeRune())
+        environment.reserve("timeRune")
         environment.define(nameToken("projectileRune"), ProjectileRune())
+        environment.reserve("projectileRune")
         environment.define(nameToken("moveRune"), MoveRune())
+        environment.reserve("moveRune")
         environment.define(nameToken("sizeRune"), SizeRune())
+        environment.reserve("sizeRune")
     }
     fun getExitStatus(): Int {
         return exitStatus

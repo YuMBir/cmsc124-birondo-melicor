@@ -2,6 +2,7 @@ package atelier
 
 class Environment(private val enclosingEnv: Environment? = null) {
     private val values = mutableMapOf<String, Any?>()
+    private val reservedNames = mutableSetOf<String>()
 
     /**
      * Creates a new binding in THIS environment only (never walks outward).
@@ -9,6 +10,9 @@ class Environment(private val enclosingEnv: Environment? = null) {
      */
     fun define(token: Token, value: Any? = null) {
         val name = token.getLexeme()
+        if (isReserved(name)){
+            throw RuntimeError(token, "$name is already reserved.")
+        }
         if (values.containsKey(name)) {
             throw RuntimeError(token, "Variable '$name' already defined in this environment.")
         }
@@ -36,5 +40,25 @@ class Environment(private val enclosingEnv: Environment? = null) {
             env = env.enclosingEnv
         }
         throw RuntimeError(token, "Undefined variable '$name'.")
+    }
+
+    /**
+     * Reserves names for the global environment. Has a guard for when it is called outside the global env
+     */
+    fun reserve(name: String){
+        require(enclosingEnv == null){
+            reservedNames.add(name)
+        }
+    }
+
+    /**
+     * Goes to global env and checks if name is reserved
+     */
+    fun isReserved(name: String): Boolean{
+        var env: Environment? = this
+        while (env != null) {
+            env = env.enclosingEnv
+        }
+        return reservedNames.contains(name)
     }
 }
