@@ -515,7 +515,20 @@ moved Projectile of element FIRE by 0.0, 10.0, 0.0
 
 ## Design rationale
 
+### Design Philosophy
 This language uses both technical lexicons familiar to programmers as well as archaic vocabulary familiar to wizards.
+That is why despite being marketed towards a target audience with no experience in programming, it understands that as long as the syntax remains readable
+and intuitive, it will have a reasonable learning curve especially since this target audience will at least have basic technical reasoning skills.
+A functional approach was chosen because wizards write spells in circles and inscribe them within another circle, 
+this language aims to emulate that with the functions representing the circles.
+
+### Technical Design Decisions
+- The syntax and semantics, as well as other details such as truthiness were borrowed and inspired from the host language kotlin.
+- The way the `else` block grammar works is done in order to reduce ambiguity in regard to the ownership of the blocks, and to minimize changes within the scanner and parser.
+- Sigils represent physical spaces in a spell circle, which is why it can't be redeclared.
+- Using `invoke` to call functions instead of having it parsed in `primary()` follows the design philosophy and makes it easier to parse function calls
+- The lack of predefined strings for native function arguments such as for elements and shapes is a representation of the volatility of magic. Because there is no strict set of shapes and elements, so it will be up to the wizard to define it.
+- The rune functions chosen are the bare essentials, more complicated spells are intended to be a problem solved by the wizard, by utilizing control structures, recursion, and other programming techniques.
 
 
 ## Known limitations
