@@ -9,9 +9,8 @@ class TimeRune: Callable{
     }
 
     override fun call(evaluator: Evaluator, args: List<Any?>): Any?{
-        if (args.isEmpty()) return null
-        if (args[0] is Double) {
-            val timeInSecs = args[0] as Double
+        val timeInSecs = args[0]
+        if (timeInSecs is Double) {
             val time: Long = (timeInSecs * 1000).toLong()
             Thread.sleep(time)
             System.out.write("Waited for $timeInSecs seconds\n".toByteArray(StandardCharsets.UTF_8))
@@ -28,9 +27,8 @@ class ProjectileRune: Callable{
     }
 
     override fun call(evaluator: Evaluator, args: List<Any?>): Projectile? {
-        if (args.isEmpty()) return null
-        if (args[0] is String) {
-            val element = args[0] as String
+        val element = args[0]
+        if (element is String) {
             val projectile = Projectile(element)
             projectile.cast()
             return projectile
