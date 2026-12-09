@@ -330,17 +330,109 @@ Parser: [line 1:1] Invalid assignment target.
 | tests/lab5 | Functions | inline | none |
 
 
-Lab 5 tests (`tests/lab5`), by topic:
+**Lab 0 (`tests/lab0`)**
 
-```
-calls and returns : f_greet_func, f_basic, f_manifest, f_no_result, f_arity_error
-closures          : f_closure_add, f_counter, f_mutable_closure, f_higher_order, f_higher_order_call
-scoping           : f_lexical, f_new_local_state, f_error_local_var
-recursion         : f_recursion, f_mutual_recursion
-control flow      : f_conditions, f_loop, f_zero_iteration_loop, f_manifest_scry
-short-circuiting  : f_short_and, f_short_or, f_short_side_effect, f_error_and, f_error_or, f_logic_values
-native functions  : native_functions/f_time, f_projectile, f_duplicate, f_move, f_size, f_reshaping
-```
+| Test | Proves |
+|---|---|
+| hello | the build runs end to end: `etch` prints the team's credit line (sidecar expected output) |
+
+**Lab 1 (`tests/lab1`, `--tokenize`, sidecar)**
+
+| Test | Proves |
+|---|---|
+| keywords | `3variable` is a lexical error (exit 65) while `variable3`, `my+variable` and `this + that` scan normally |
+| numbers | integer and decimal literals become doubles; `3.toString` is a lexical error (exit 65) |
+| operators | every one- and two-character operator and delimiter scans to the right token (`<=`, `>=`, `==`, `!=`, `=`, `:` and so on) |
+| boolean | `sigil`, `etch`, `==`, `true` and `!false` produce the right token types |
+| multiline | a string may span lines (`line=1:2`) and `\n` inside a string is decoded |
+| strings/edge_cases | empty string, escaped backslash and quote, `007` becomes `7.0`, `5.` and `.5` split into number + `.`, no-space `greeting="hello"`, trailing comment without a newline |
+| strings/new_cases | unknown escapes (`\s`, `\i`) reject the string, escaped quotes and backslashes decode, `@` and a bare `\` are unexpected characters (exit 65) |
+| strings/unterminated | a missing closing quote is a lexical error (exit 65) but the string token is still emitted |
+| strings/escapes | despite the name, this covers comments: a line comment, plain words, and a block comment spanning lines all produce no tokens beyond newlines |
+| loops/logic | `whilst`, `scry`, `and`, `or`, `<=` and `>=` scan to their own token types |
+| loops/with_comments | line and block comments are skipped; `print` is an ordinary identifier, not a keyword |
+
+**Lab 2 (`tests/lab2`, `--parse`, sidecar)**
+
+| Test | Proves |
+|---|---|
+| base_cases/p_math | `*` and `/` bind tighter than `+` and `-`, binary operators are left-associative, repeated unary minus nests, grouping prints as `(group ...)` |
+| base_cases/p_logic | `and` / `or` are left-associative, comparison binds tighter than `and`, `and` binds tighter than `or` |
+| base_cases/p_comparison | relational operators are left-associative (`1 < 2 <= 3` nests to the left) and bind tighter than `and` |
+| base_cases/p_logic_inside_paren | groups can hold arithmetic, comparison and logical expressions, and `!` applies to a group |
+| design_decision/p_terminator | newlines and `;` both end a statement, and blank lines are ignored |
+| design_decision/p_trailing_semicolons | `2 + 3;;;` still prints the first statement, but the extra `;` is a syntax error (exit 65) |
+| design_decision/p_two_expr_one_line | two expressions with no terminator between them is a syntax error (exit 65) |
+| design_decision/p_empty | an empty program is rejected (exit 65) with no output |
+| rejected_cases/p_empty_paren | `()` is a syntax error (exit 65) |
+| rejected_cases/p_unclosed_paren | `(2 + 3` is a syntax error (exit 65) |
+| rejected_cases/p_unmatched_paren | the parser recovers after a bad line: the unclosed first line is dropped, the second line's tree still prints, and the stray `)` makes the exit code 65 |
+
+**Lab 3 (`tests/lab3`, `--eval`, inline)**
+
+| Test | Proves |
+|---|---|
+| e_base_case | literals evaluate to themselves: numbers as doubles, raw strings, empty string, booleans, `null` |
+| e_math_operations | `+ - * /` and grouping give the right values; `3/0` is a runtime error |
+| e_negation | unary `-` works on numbers and groups; on a string it is a runtime error |
+| e_comparison | `< <= > >=` on numbers, including the equal edge |
+| e_in_equality | `==` / `!=` across types: no coercion, `null == null`, `null == false` is false, `5.0 == 5` is true |
+| e_and / e_or | logical operators combine comparisons; `true and (1/0)` shows the right side is evaluated when needed |
+| e_truthiness | `!` on each kind of value matches the truthiness rule (`""`, `0`, `null` false; `" "`, `1`, `99` true) |
+| e_concat | string `+` string, escapes in the output, and a number is converted when the other side is a string |
+| e_static_missing_newline | `1 2` is a syntax error (exit 65) |
+| e_static_paren | an unclosed `(` is a syntax error (exit 65) |
+| e_static_string | an unterminated string is a lexical error (exit 65) |
+
+**Lab 4 (`tests/lab4`, inline, no flag)**
+
+| Test | Proves |
+|---|---|
+| c_print | `etch` prints strings, arithmetic results, numbers and `null` |
+| c_declaration_without | a `sigil` with no initializer holds `null` |
+| c_identifier | variables work in expressions and comparisons, can be reassigned, and names can contain digits |
+| c_assignment | assignment updates a variable, a value can be copied between variables, and a declared-but-empty variable can be assigned later |
+| c_transfer_value | values copy between variables (including from inside a block), and the copy compares correctly |
+| c_block | assignments inside a block change the outer variable, and `sigil mask;` accepts a `;` terminator |
+| c_shadowing | an inner `sigil` hides the outer one and the outer value is back after the block |
+| c_nested | nested blocks can read every enclosing variable |
+| c_inner_assign_after_shadow | assigning after shadowing changes the inner variable, not the outer one |
+| c_re-initialize | an initializer is evaluated before the name exists, so `sigil x = x + 1` reads the outer `x` |
+| c_block_terminator | despite the name, this covers scope end: a variable declared in a block is undefined after it (runtime error, exit 70) |
+| c_truthiness | booleans, `!`, `==`, `and` and `or` work through variables |
+| c_equal_error | `1=2` is a syntax error (`Invalid assignment target.`) |
+| c_error_assign | `sigil x 5` is a syntax error |
+| c_missing_paren | an unclosed `(` inside a block is a syntax error |
+| c_error_assignment | `sigil x =` with no value is a syntax error (the file has no `.spell` extension, so the harness skips it) |
+
+**Lab 5 (`tests/lab5`, inline, no flag)**
+
+| Test | Proves |
+|---|---|
+| f_basic | a circle can read a global and be called repeatedly inside a `whilst` |
+| f_greet_func | parameters are local (a parameter can share a name with a global) and strings concatenate |
+| f_manifest | `manifest` returns a value; a call used as a statement still runs its side effects |
+| f_no_result | a circle without `manifest`, and a bare `manifest`, both produce `null` |
+| f_arity_error | too few arguments is a runtime error with the expected message |
+| f_closure_add | closures capture parameters, separate closures stay independent, chained calls work |
+| f_counter | a closure can mutate a captured variable (`;` terminators inside circles) |
+| f_mutable_closure | captured state persists across calls and each `makeCounter` call has its own state |
+| f_higher_order | a circle can be passed as an argument and invoked |
+| f_higher_order_call | closures keep their captured bindings when passed through another circle |
+| f_lexical | scoping is lexical, not dynamic: the callee sees the definition-site binding |
+| f_new_local_state | each call gets a fresh environment, so locals reset |
+| f_error_local_var | a circle's locals are not visible outside it |
+| f_recursion | recursion works (`fib(10)` is `55.0`) |
+| f_mutual_recursion | circles can call each other regardless of definition order |
+| f_conditions | `scry` / `else`, including nested and no-else cases |
+| f_loop | `whilst` loops, and a circle sees the updated global |
+| f_zero_iteration_loop | a `whilst` with a false condition never runs its body |
+| f_manifest_scry | `manifest` unwinds out of a `whilst` and a `scry` inside a circle |
+| f_short_and / f_short_or | the right side of `and` / `or` is skipped when the left decides |
+| f_short_side_effect | a skipped right side does not run its side effects |
+| f_error_and / f_error_or | the right side is evaluated when needed (division by zero is raised) |
+| f_logic_values | `and` / `or` return booleans and follow the truthiness rule |
+| native_functions/* | output and effect of each native; `f_duplicate` shows a duplicate is independent |
 
 Run locally with:
 
