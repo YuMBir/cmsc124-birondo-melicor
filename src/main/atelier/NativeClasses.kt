@@ -28,7 +28,8 @@ class Projectile(val element: String, var shape: String = "SPHERE", var coords: 
     }
     fun reshape(newShape: String){
         this.shape = newShape
-        val castMessage = "reshape Projectile of element $element, to $shape"
+        val castMessage = "reshaped Projectile of element $element, to $shape"
+        System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
     }
 }
 
