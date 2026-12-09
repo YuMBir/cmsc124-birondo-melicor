@@ -1,0 +1,4 @@
+circle g() {
+  sigil moveRune
+}
+invoke g() // expect runtime error: moveRune is already reserved.

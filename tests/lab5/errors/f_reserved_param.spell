@@ -1,0 +1,4 @@
+circle f(projectileRune) { 
+    manifest 1 
+}
+invoke f(1) // expect runtime error: projectileRune is already reserved.

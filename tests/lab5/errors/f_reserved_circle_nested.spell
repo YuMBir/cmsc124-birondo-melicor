@@ -1,0 +1,5 @@
+{
+  circle timeRune(a) { 
+    manifest a 
+    } // expect runtime error: timeRune is already reserved.
+}

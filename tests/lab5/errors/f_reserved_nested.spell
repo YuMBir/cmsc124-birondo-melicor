@@ -1,0 +1,7 @@
+{
+  {
+    {
+      sigil sizeRune = 1 // expect runtime error: sizeRune is already reserved.
+    }
+  }
+}

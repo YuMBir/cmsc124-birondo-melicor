@@ -1,0 +1,3 @@
+circle sizeRune() { 
+    manifest 1 
+} // expect runtime error: sizeRune is already reserved.
