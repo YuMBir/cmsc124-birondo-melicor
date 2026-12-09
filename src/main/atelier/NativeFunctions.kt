@@ -8,8 +8,8 @@ class TimeRune: Callable{
         return 1
     }
 
-    override fun call(evaluator: Evaluator, args: List<Any?>){
-        if (args.isEmpty()) return
+    override fun call(evaluator: Evaluator, args: List<Any?>): Any?{
+        if (args.isEmpty()) return null
         if (args[0] is Double) {
             val timeInSecs = args[0] as Double
             val time: Long = (timeInSecs * 1000).toLong()
@@ -44,13 +44,14 @@ class MoveRune: Callable{
     override fun arity(): Int {
         return 4
     }
-    override fun call(evaluator: Evaluator, args: List<Any?>) {
-        if (args.isEmpty()) return
+    override fun call(evaluator: Evaluator, args: List<Any?>): Any? {
+        if (args.isEmpty()) return null
         val projectile = args[0] as Projectile
         val xInc = args[1] as Double
         val yInc = args[2] as Double
         val zInc = args[3] as Double
         projectile.move(xInc, yInc, zInc)
+        return null
     }
 }
 
@@ -58,10 +59,11 @@ class SizeRune: Callable{
     override fun arity(): Int {
         return 2
     }
-    override fun call(evaluator: Evaluator, args: List<Any?>){
+    override fun call(evaluator: Evaluator, args: List<Any?>): Any?{
         if (args.isEmpty()) return
         val projectile = args[0] as Projectile
         val degrees = args[1] as Double
         projectile.scale(degrees)
+        return null
     }
 }
