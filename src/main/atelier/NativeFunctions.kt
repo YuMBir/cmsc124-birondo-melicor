@@ -70,7 +70,7 @@ class SizeRune: Callable{
             ?: throw RuntimeError(callToken,"sizeRune: argument 1 must be a projectile.")
         val degrees = args[1] as? Double
             ?: throw RuntimeError(callToken,"sizeRune: argument 2 must be a number.")
-        if (degrees < 1){
+        if (degrees <= 1){
             throw RuntimeError(callToken,"sizeRune: degrees must be a positive non-zero number.")
         }
         projectile.scale(degrees)
