@@ -25,6 +25,8 @@ class Evaluator {
         environment.reserve("sizeRune")
         environment.define(nameToken("duplicateRune"), DuplicateRune())
         environment.reserve("duplicateRune")
+        environment.define(nameToken("reshapingRune"), ReshapingRune())
+        environment.reserve("reshapingRune")
     }
     fun getExitStatus(): Int {
         return exitStatus
