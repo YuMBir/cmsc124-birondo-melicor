@@ -12,7 +12,7 @@ class TimeRune: Callable{
         if (args.isEmpty()) return
         if (args[0] is Double) {
             val timeInSecs = args[0] as Double
-            val time: Long = timeInSecs.toLong() * 1000
+            val time: Long = (timeInSecs * 1000).toLong()
             Thread.sleep(time)
             System.out.write("Waited for $timeInSecs seconds\n".toByteArray(StandardCharsets.UTF_8))
         }else{
