@@ -60,12 +60,6 @@ Exit codes: 0 script successfully executes, 65 [when], 70 [when].
 | `null`     | nil literal                                |
 | `and`, `or`| logical operators                          |
 
-
-
-
-
-
-
 ### Operators
 
 Precedence: 1 = loosest. `=` is not an operator: assignment is a statement (`IDENTIFIER = <expr>`), so it has no precedence and cannot be nested inside an expression.
@@ -86,12 +80,12 @@ Precedence: 1 = loosest. `=` is not an operator: assignment is a statement (`IDE
 
 ### Literals
 
-| Kind | Syntax | Produces |
-|---|---|---|
-| number | e.g. `42`, `3.14` | `42.0` `3.14` *stored as doubles* |
-| string | `"hello"` | `hello` *escapes supported: `\n`, `\t`, `\"`, `\\`; any other escape is a lexical error* |
-| boolean | `true`, `false` | boolean `true` and boolean `false` |
-| nil | `null` | `null` |
+| Kind | Syntax                                   | Produces |
+|---|------------------------------------------|---|
+| number | e.g. `42`, `3.14`                        | `42.0` `3.14` *stored as doubles* |
+| string | `"hello"`; multline strings are accepted | `hello` *escapes supported: `\n`, `\t`, `\"`, `\\`; any other escape is a lexical error* |
+| boolean | `true`, `false`                          | boolean `true` and boolean `false` |
+| nil | `null`                                   | `null` |
 
 ### Identifiers
 
@@ -142,42 +136,45 @@ letter ::= "A" | "B" | "C" | "D" | "E" | "F" | "G"
        | "j" | "k" | "l" | "m" | "n" | "o" | "p"
        | "q" | "r" | "s" | "t" | "u" | "v" | "w"
        | "x" | "y" | "z" ;
-
+ 
 digit ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
-
+ 
 symbol ::= "[" | "]" | "{" | "}" | "(" | ")" | "<" | ">"
-       | "'" | '"' | "=" | "|" | "." | "," | ";" | "-" 
+       | "'" | '"' | "=" | "|" | "." | "," | ";" | "-"
        | "+" | "*" | "?" | "\n" | "\t" | "\r" | "\f" | "\b" ;
-
+ 
 character ::= letter | digit | symbol | "_" | " " ;
-IDENTIFIER ::= letter { letter | digit | "_" | "-" } ;
-
-<block> ::= LEFT_BRACE { <declaration> ( NEWLINE | SEMICOLON ) }  RIGHT_BRACE
-<declaration> ::= <varDecl> | <statement> | <assignment> | <funDecl>
-<statement> ::= <printStmt> | <exprStmt> | <ifStmt>
-<varDecl> ::= SIGIL IDENTIFIER [ EQUAL <topExpr> ]
-<assignment> ::= IDENTIFIER EQUALS <topExpr>
-<printStmt> ::= ETCH LEFT_PAREN <topExpr> RIGHT_PAREN
-<ifStmt> ::= SCRY LEFT_PAREN <topExpr> RIGHT_PAREN <block> { ELSE (<ifStmt> | <block>) ]
-<whileStmt> ::= WHILST LEFT_PAREN <topExpr> RIGHT_PAREN <block>
-<funDecl> ::= CIRCLE IDENTIFIER LEFT_PAREN <params> RIGHT_PAREN <block>
-<params> ::= IDENTIFIER { COMMA IDENTIFIER }
-<call> ::= INVOKE IDENTIFIER LEFT_PAREN <arguments> RIGHT_PAREN
-<exprStmt> ::= <topExpr> 
-<topExpr> ::= <logicOr>
-
-
-<arguments> ::= <topExpr> { COMMA <topExpr> }
-<logicOr> ::= <logicAnd> { OR <logicAnd> }
-<logicAnd> ::= <equality> { AND <equality> }
-<equality> ::= <relational> { ( EQUAL_EQUAL | NOT_EQUAL ) <relational> }
-<relational> ::= <expression> { ( GREATER | GREATER_EQUAL | LESS | LESS_EQUAL ) <expression> }
-<expression> ::= <addTerm>
-<addTerm> ::= <mulTerm> { ( PLUS | MINUS ) <mulTerm> }
-<mulTerm> ::= <unaryTerm> { ( STAR | SLASH ) <unaryTerm> }
-<unaryTerm> ::= { ( MINUS | BANG ) } <primary>
-<primary> ::= NUMBER | LEFT_PAREN <expression> RIGHT_PAREN | IDENTIFIER | NULL | STRING
-
+IDENTIFIER ::= letter { letter | digit | "_" } ;
+ 
+<program>      ::= <stmtList> EOF
+<stmtList>     ::= { <terminator> } { <declaration> <terminator> { <terminator> } } [ <declaration> ]
+<terminator>   ::= NEWLINE | SEMICOLON
+<block>        ::= LEFT_BRACE <stmtList> RIGHT_BRACE
+<declaration>  ::= <block> | <varDecl> | <assignment> | <funDecl> | <statement>
+<statement>    ::= <printStmt> | <ifStmt> | <whileStmt> | <returnStmt> | <exprStmt>
+<varDecl>      ::= SIGIL IDENTIFIER [ EQUAL <topExpr> ]
+<assignment>   ::= IDENTIFIER EQUAL <topExpr>
+<printStmt>    ::= ETCH LEFT_PAREN <topExpr> RIGHT_PAREN
+<ifStmt>       ::= SCRY LEFT_PAREN <topExpr> RIGHT_PAREN <block> [ ELSE <block> ]
+<whileStmt>    ::= WHILST LEFT_PAREN <topExpr> RIGHT_PAREN <block>
+<funDecl>      ::= CIRCLE IDENTIFIER LEFT_PAREN [ <params> ] RIGHT_PAREN <block>
+<params>       ::= IDENTIFIER { COMMA IDENTIFIER }
+<returnStmt>   ::= MANIFEST [ <topExpr> ]
+<exprStmt>     ::= <topExpr>
+ 
+<topExpr>      ::= <logicOr>
+<logicOr>      ::= <logicAnd> { OR <logicAnd> }
+<logicAnd>     ::= <equality> { AND <equality> }
+<equality>     ::= <relational> { ( EQUAL_EQUAL | NOT_EQUAL ) <relational> }
+<relational>   ::= <expression> { ( GREATER | GREATER_EQUAL | LESS | LESS_EQUAL ) <expression> }
+<expression>   ::= <addTerm>
+<addTerm>      ::= <mulTerm> { ( PLUS | MINUS ) <mulTerm> }
+<mulTerm>      ::= <unaryTerm> { ( STAR | SLASH ) <unaryTerm> }
+<unaryTerm>    ::= ( MINUS | BANG ) <unaryTerm> | <invokeTerm>
+<invokeTerm>   ::= INVOKE <primary> <callArgs> { <callArgs> } | <primary>
+<callArgs>     ::= LEFT_PAREN [ <arguments> ] RIGHT_PAREN
+<arguments>    ::= <topExpr> { COMMA <topExpr> }
+<primary>      ::= NUMBER | STRING | TRUE | FALSE | NIL | IDENTIFIER | LEFT_PAREN <topExpr> RIGHT_PAREN
 ```
 
 ## Parse output format
@@ -208,8 +205,6 @@ IDENTIFIER ::= letter { letter | digit | "_" | "-" } ;
 
 ### Values and types
 
-### Values and types
-
 | Atelier value | Host (Kotlin) representation |
 |---|---|
 | number | `Double` |
@@ -218,7 +213,8 @@ IDENTIFIER ::= letter { letter | digit | "_" | "-" } ;
 | nil | `null` |
 | circle (user function) | `UserFunction` (implements `Callable`; holds its declaration and its closure `Environment`) |
 | native function | `Callable` implementation [TODO: class name from NativeFunctions.kt] |
-| projectile | [TODO: class name from NativeFunctions.kt] |
+| native function | one `Callable` class per native: `TimeRune`, `ProjectileRune`, `MoveRune`, `SizeRune`, `DuplicateRune`, `ReshapingRune` |
+| projectile | `Projectile` (holds a `Coords` and a `Dimensions`) |
 
 ### Value printing
 
@@ -248,11 +244,11 @@ IDENTIFIER ::= letter { letter | digit | "_" | "-" } ;
 
 ### Operator semantics
 
-- Arithmetic: `+ - * /`; `-`, `*`, `/` require two numbers (`Operands must be numbers.`)
+- Arithmetic: `-`, `*`, `/` require two numbers (`Operands must be numbers.`)
 - `+` on two numbers: addition; on two strings: concatenation
-- `+` with a string on either side: the other side is converted to a string (`"Number: " + 2` gives `Number: 2.0`); any other mix is a runtime error (`Operands must be two numbers or two strings.`)
+- Mixed types: `+` with a string on either side converts the other side to a string (`"Number: " + 2` gives `Number: 2.0`); any other mix is a runtime error (`Operands must be two numbers or two strings.`)
 - Unary `-` requires a number (`Operand must be a number.`); unary `!` uses truthiness
-- Comparison (`< <= > >=`): numbers only
+- Comparison (`< <= > >=`): numbers only (`Operands must be numbers.`)
 - Equality across types: false, no coercion (`1 == "1"` is `false`, `null == false` is `false`, `5.0 == 5` is `true`)
 - Division by zero: runtime error (`Division by zero.`)
 - `and` / `or` short-circuit: the right side is not evaluated when the left side decides the result
@@ -284,28 +280,29 @@ IDENTIFIER ::= letter { letter | digit | "_" | "-" } ;
 ## Native functions
 
 All natives are called with `invoke`, like circles. Arity and not-callable errors go through the same check as user circles.
+Every native prints something to the console show its effect in the intended domain.
 
 *Derived from tests/lab5/native_functions; fill the TODOs from NativeFunctions.kt.*
 
-| Name | Arguments | Returns | Notes |
-|---|---|---|---|
-| `timeRune` | 1 number (seconds) | [TODO] | Prints `Waited for <n> seconds`. [TODO: does it actually sleep?] |
-| `projectileRune` | 1 string (element, e.g. `"FIRE"`) | projectile | Prints `created Projectile of element FIRE at <Coords ...>`. Starts at origin, shape `SPHERE`, dimensions 1.0 x 1.0 x 1.0. [TODO: valid elements] |
-| `duplicateRune` | 1 projectile | new projectile | Independent copy: moving or resizing one does not affect the other. Prints `duplicated Projectile of element FIRE`. |
-| `moveRune` | projectile, x, y, z (3 numbers) | [TODO] | Adds the offsets to the current coordinates (calls accumulate). Prints `moved Projectile of element FIRE by x, y, z`. |
-| `sizeRune` | projectile, 1 number | [TODO] | Prints `scaled Projectile of element FIRE by <n> degrees`. Test shows 1.0 become 5.0 for `sizeRune(p, 5)`. [TODO: set vs multiply] |
-| `reshapingRune` | projectile, 1 string (shape, e.g. `"CUBE"`) | [TODO] | Changes the shape. Prints `reshaped Projectile of element FIRE, to CUBE`. [TODO: valid shapes] |
-
+| Name | Arguments | Returns | Notes                                                                                                                                                                                                                                                              |
+|---|---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `timeRune` | 1 number (seconds, not negative) | nil | Sleeps for that many seconds, then prints `Waited for <n> seconds`. Blocks the whole program while it waits as it uses kotlin's `Thread.sleep()`.                                                                                                                  |
+| `projectileRune` | 1 string (element, e.g. `"FIRE"`) | projectile | Prints `created Projectile of element <element> at <Coords ...>`. Starts at origin, which is basically from where the spell is casted, shape `SPHERE`, dimensions 1.0 x 1.0 x 1.0. There's predefined valid set of elements, any string is accepted as an element. |
+| `duplicateRune` | 1 projectile | new projectile | Independent copy: moving or resizing one does not affect the other. Prints `duplicated Projectile of element <element>`.                                                                                                                                           |
+| `moveRune` | projectile, x, y, z (projectile + 3 numbers) | nil | Adds the offsets to the current coordinates (calls accumulate). Prints `moved Projectile of element <element> by x, y, z`.                                                                                                                                         |
+| `sizeRune` | projectile, 1 number (1 or more) | nil | Multiplies length, width and height by the number (repeated calls compound). Values below 1 are rejected, so a projectile can only grow. Prints `scaled Projectile of element <element> by <n> degrees`.                                                           |
+| `reshapingRune` | projectile, 1 string (shape, e.g. `"CUBE"`) | nil | Changes the shape. There's no predefined valid set of shapes, any string is accepted as a shaoe. Prints `reshaped Projectile of element <element>, to <shape>`.                                                                                                    |
 - Native names cannot be redefined or shadowed
-- Projectiles compare by identity (two projectiles are equal only if they are the same object); use `duplicateRune` to get a copy
-- Errors raised inside a native report the line of the call
-- [TODO: error messages for wrong argument types]
+- Projectiles are mutable and compare by identity: `sigil b = a` makes both names refer to the same projectile, and two projectiles are equal only if they are the same object; use `duplicateRune` to get a copy
+- Natives are `Callable` values, so they can be stored and passed around like circles (`sigil f = moveRune`)
+- Errors raised inside a native are runtime errors (exit 70) reported at the closing `)` of the call:
 
 ## Errors and diagnostics
 
 Message format:
 
 ```
+Scanner: [line 1] Error: Unterminated string.
 Parser: [line 1:1] Invalid assignment target.
 [line 4] Runtime error: Expected 2 arguments but got 1.
 ```
@@ -320,14 +317,6 @@ Parser: [line 1:1] Invalid assignment target.
 | syntax error | 65 |
 | empty program | 65 |
 | runtime error | 70 |
-
-
-| Failure | Exit code |
-|---|---|
-| [lexical error] | 65 |
-| [syntax error] | 65 |
-| [runtime error] | 70 |
-
 
 ## Testing conventions
 
@@ -363,14 +352,71 @@ python3 run_tests.py tests/lab1
 
 ## Sample code
 
+Closures:
+
 ```
-[a short program]
+circle makeCounter() {
+    sigil count = 0
+    circle increment() {
+        count = count + 1
+        manifest count
+    }
+    manifest increment
+}
+ 
+sigil counter = invoke makeCounter()
+etch(invoke counter())
+etch(invoke counter())
+ 
+sigil other = invoke makeCounter()
+etch(invoke other())
+etch(invoke counter())
 ```
 
 Output:
 
 ```
-[its output]
+1.0
+2.0
+1.0
+3.0
+```
+
+Recursion:
+
+```
+circle fib(n) {
+    scry (n <= 1) {
+        manifest n
+    }
+    manifest invoke fib(n - 1) + invoke fib(n - 2)
+}
+etch(invoke fib(10))
+```
+
+Output:
+
+```
+55.0
+```
+
+Native functions:
+
+```
+sigil a = invoke projectileRune("FIRE")
+sigil b = invoke duplicateRune(a)
+invoke moveRune(a, 0, 10, 0)
+etch(a)
+etch(b)
+```
+Output:
+
+```
+created Projectile of element FIRE at <Coords x:0.0, y:0.0, z:0.0>
+duplicated Projectile of element FIRE
+moved Projectile of element FIRE by 0.0, 10.0, 0.0
+<Type: Projectile, Element: FIRE, Shape: SPHERE, Coords: <Coords x:0.0, y:10.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>
+<Type: Projectile, Element: FIRE, Shape: SPHERE, Coords: <Coords x:0.0, y:0.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>
 ```
 
 ## Design rationale
@@ -387,6 +433,9 @@ approval of your own work.]
 - Assignment is a statement. `a = b = 1` and `etch(a = 1)` will give syntax errors.
 - Block comments do not nest
 - Bad command-line usage (wrong argument count, unknown flag, unreadable file) exits with 65, the same code as syntax errors
+- `5.` and `.5` are not valid numbers
+- `manifest` outside a circle is only reported when that line actually runs
+- `timeRune` blocks the whole program while it sleeps
 
 ## Changelog
 
