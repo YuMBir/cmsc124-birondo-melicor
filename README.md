@@ -13,7 +13,7 @@ You see, programming is no different from casting a spell.
 
 It follows a functional programming approach. Everything you write is made to do something, and give you a result that you can see.
 
-This language features the native rune functions, allowing wizards to continue practicing their spellcasting sequences without worrying about modern laws hindering their activities
+This language features the native rune functions, allowing wizards to continue practicing their spellcasting sequences without worrying about modern laws hindering their activities. In essence it is a domain specific language for casting spell via spell circles and runes
 
 ## Host language and build
 
@@ -34,9 +34,6 @@ This language features the native rune functions, allowing wizards to continue p
 | `./run` | Starts the REPL. Prints tokens, AST and evaluation for each line. An empty line exits; the REPL also exits after 100 lines. |
 
 Exit codes: 0 script successfully executes, 65 lexical error, syntax error, or empty program (also bad CLI usage: wrong argument count, unknown flag, unreadable file), 70 runtime error.
-
-
-Exit codes: 0 script successfully executes, 65 [when], 70 [when].
 
 ## File extension
 
@@ -104,8 +101,6 @@ Precedence: 1 = loosest. `=` is not an operator: assignment is a statement (`IDE
 - Block comments: `/* Block Comments */`
 - Nesting: NOT SUPPORTED
 - Harness note: `comment_prefix` in `tests/lab*/manifest.json` is set to `//` (lab3 also lists `/*` with suffix `*/`).
-
-## Whitespace and termination
 
 ## Whitespace and termination
 
@@ -283,8 +278,6 @@ IDENTIFIER ::= letter { letter | digit | "_" } ;
 
 All natives are called with `invoke`, like circles. Arity and not-callable errors go through the same check as user circles.
 Every native prints something to the console show its effect in the intended domain.
-
-*Derived from tests/lab5/native_functions; fill the TODOs from NativeFunctions.kt.*
 
 | Name | Arguments | Returns | Notes                                                                                                                                                                                                                                                              |
 |---|---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
