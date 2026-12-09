@@ -527,7 +527,6 @@ this language aims to emulate that with the functions representing the circles.
 ## Known limitations
 
 - No `else scry` chaining: `else` must be followed by a block
-- `scry` and `whilst` bodies run in the enclosing scope. This means `sigil` declared inside a `whilst` body fails with "already defined" on the second iteration, and a `sigil` declared inside a `scry` body stays visible after it
 - `--parse` does not print the `else` block of a `scry`
 - Assignment is a statement. `a = b = 1` and `etch(a = 1)` will give syntax errors.
 - Block comments do not nest

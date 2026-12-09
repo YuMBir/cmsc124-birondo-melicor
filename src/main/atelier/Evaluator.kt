@@ -228,7 +228,7 @@ class Evaluator {
                 val condition = stmt.getCondition()
                 val body = stmt.getBody()
                 while(isTruthy(evaluate(condition))) {
-                    executeBlock(body, this.environment)
+                    executeBlock(body, Environment(this.environment))
                 }
 
             }
