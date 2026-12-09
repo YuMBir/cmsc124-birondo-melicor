@@ -1,0 +1,42 @@
+circle missile(distance){
+    sigil projectile = invoke projectileRune("FIRE")
+    invoke moveRune(projectile, distance, 20, 0) //moves the payload in the air
+    etch("WOOSH") //sound effect
+    invoke detonate(projectile)
+}
+circle detonate(payload){
+    sigil bomb = payload
+    sigil clusters = 8
+    //duplicates and scatters the payload to the ground
+    whilst(clusters > 0){
+            sigil cluster = invoke duplicateRune(bomb)
+            scry (clusters == 8){
+                invoke moveRune(cluster, 5, -20, 0)
+            }
+            scry (clusters == 7){
+                invoke moveRune(cluster, 5, -20, 5)
+            }
+            scry (clusters == 6){
+                invoke moveRune(cluster, 5, -20, -5)
+            }
+            scry (clusters == 5){
+                invoke moveRune(cluster, 0, -20, -5)
+            }
+            scry (clusters == 4){
+                invoke moveRune(cluster, 0, -20, 5)
+            }
+            scry (clusters == 3){
+                invoke moveRune(cluster, -5, -20, 5)
+            }
+            scry (clusters == 2){
+                invoke moveRune(cluster, -5, -20, -5)
+            }
+            scry (clusters == 1){
+                invoke moveRune(cluster, -5, -20, 0)
+            }
+            invoke sizeRune(cluster, 10) //explode in size
+            etch("BOOM") //sound effect
+            clusters = clusters - 1
+    }
+}
+invoke missile(10)

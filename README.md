@@ -429,12 +429,11 @@ Parser: [line 1:1] Invalid assignment target.
 | f_logic_values | `and` / `or` return booleans and follow the truthiness rule |
 | native_functions/* | output and effect of each native; `f_duplicate` shows a duplicate is independent |
 
-Run locally with:
-
+Try it yourself!:
+**Cluster Bomb Missile Spell**: A spell the shoots a fire projectile, then once it reaches its launch distance, duplicates and scatters, expanding after dropping to the ground.
 ```bash
-curl -sSL https://raw.githubusercontent.com/WhiteLicorice/cmsc-124-harness/v1.1/run_tests.py -o run_tests.py
 ./build.sh
-python3 run_tests.py tests/lab1
+./run examples/cluster_bomb_missile.spell
 ```
 
 ## Sample code
