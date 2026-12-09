@@ -15,8 +15,9 @@ class TimeRune: Callable{
             Thread.sleep(time)
             System.out.write("Waited for $timeInSecs seconds\n".toByteArray(StandardCharsets.UTF_8))
         }else{
-            throw RuntimeException("Invalid arguments.")
+            throw RuntimeException("timeRune: expected number of seconds but got $timeInSecs")
         }
+        return null
     }
 
 }
@@ -33,7 +34,7 @@ class ProjectileRune: Callable{
             projectile.cast()
             return projectile
         }else{
-            return null
+            throw RuntimeException("projectileRune: expected string, got $element")
         }
     }
 }
@@ -43,11 +44,15 @@ class MoveRune: Callable{
         return 4
     }
     override fun call(evaluator: Evaluator, args: List<Any?>): Any? {
-        if (args.isEmpty()) return null
-        val projectile = args[0] as Projectile
-        val xInc = args[1] as Double
-        val yInc = args[2] as Double
-        val zInc = args[3] as Double
+        val projectile = args[0] as? Projectile
+            ?: throw RuntimeException("moveRune: argument 1 must be a projectile.")
+        val xInc = args[1] as? Double
+            ?: throw RuntimeException("moveRune: argument 2 must be a number.")
+        val yInc = args[2] as? Double
+            ?: throw RuntimeException("moveRune: argument 3 must be a number.")
+        val zInc = args[3] as? Double
+            ?: throw RuntimeException("moveRune: argument 4 must be a number.")
+
         projectile.move(xInc, yInc, zInc)
         return null
     }
@@ -57,10 +62,12 @@ class SizeRune: Callable{
     override fun arity(): Int {
         return 2
     }
-    override fun call(evaluator: Evaluator, args: List<Any?>): Any?{
-        if (args.isEmpty()) return
-        val projectile = args[0] as Projectile
-        val degrees = args[1] as Double
+    override fun call(evaluator: Evaluator, args: List<Any?>): Any? {
+        val projectile = args[0] as? Projectile
+            ?: throw RuntimeException("sizeRune: argument 1 must be a projectile.")
+        val degrees = args[1] as? Double
+            ?: throw RuntimeException("sizeRune: argument 2 must be a number.")
+
         projectile.scale(degrees)
         return null
     }
