@@ -93,3 +93,17 @@ class DuplicateRune: Callable{
         return projectile.duplicate(number)
     }
 }
+
+class ReshapingRune: Callable{
+    override fun arity(): Int {
+        return 1
+    }
+    override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any? {
+        val projectile = args[0] as? Projectile
+        ?: throw RuntimeError(callToken,"reshapingRune: argument 1 must be a projectile.")
+        val shape = args[1] as? String
+        ?: throw RuntimeError(callToken,"reshapingRune: argument 2 must be a string.")
+
+        return null
+    }
+}

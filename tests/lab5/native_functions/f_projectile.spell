@@ -1,2 +1,2 @@
 sigil projectile = invoke projectileRune("Fire") // expect: created Projectile of element Fire at <Coords x:0.0, y:0.0, z:0.0>
-etch(projectile) // expect: <Type: Projectile, Element: Fire, Coords: <Coords x:0.0, y:0.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>
+etch(projectile) // expect: <Type: Projectile, Element: Fire, Shape: Sphere, Coords: <Coords x:0.0, y:0.0, z:0.0>, Dimensions: <Dimensions length:1.0, width:1.0, height:1.0>>

@@ -2,10 +2,10 @@ package atelier
 
 import java.nio.charset.StandardCharsets
 
-class Projectile(val element: String, var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions()) {
+class Projectile(val element: String, var shape: String = "Sphere", var coords: Coords = Coords(), var dimensions: Dimensions = Dimensions()) {
 
     override fun toString(): String {
-        return "<Type: Projectile, Element: $element, Coords: $coords, Dimensions: $dimensions>"
+        return "<Type: Projectile, Element: $element, Shape: $shape, Coords: $coords, Dimensions: $dimensions>"
     }
     fun cast(){
         val castMessage = "created Projectile of element $element at $coords"
@@ -24,7 +24,11 @@ class Projectile(val element: String, var coords: Coords = Coords(), var dimensi
     fun duplicate(number: Double): Projectile {
         val castMessage = "duplicated Projectile of element $element, $number times"
         System.out.write("$castMessage\n".toByteArray(StandardCharsets.UTF_8))
-        return Projectile(element, coords.duplicate(), dimensions.duplicate())
+        return Projectile(element, shape, coords.duplicate(), dimensions.duplicate())
+    }
+    fun reshape(newShape: String){
+        this.shape = newShape
+        val castMessage = "reshape Projectile of element $element, to $shape"
     }
 }
 
