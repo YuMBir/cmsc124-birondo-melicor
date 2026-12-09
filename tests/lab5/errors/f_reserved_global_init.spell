@@ -1,0 +1,1 @@
+sigil projectileRune = 5 // expect runtime error: projectileRune is already reserved.
