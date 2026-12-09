@@ -91,7 +91,7 @@ class DuplicateRune: Callable{
 
 class ReshapingRune: Callable{
     override fun arity(): Int {
-        return 1
+        return 2
     }
     override fun call(callToken: Token, evaluator: Evaluator, args: List<Any?>): Any? {
         val projectile = args[0] as? Projectile
